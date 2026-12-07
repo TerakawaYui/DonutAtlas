@@ -1,11 +1,107 @@
 {
-  "targets": 479,
-  "fits_sources": 59,
-  "tiles": 597,
-  "valid_reprojected_pixels": 132711460,
-  "wcs_max_error_pixels": 2.6398857287313134e-10,
-  "all_targets_in_bounds": true,
-  "all_images_present": true,
-  "all_tiles_decoded": true,
-  "package_MB": 478.7
+  "total_records": 1186,
+  "source_count": 167,
+  "layers": [
+    {
+      "id": "CGPS",
+      "family": "CGPS",
+      "records": 22,
+      "sources": 84
+    },
+    {
+      "id": "CONT",
+      "family": "CONT",
+      "records": 22,
+      "sources": 1
+    },
+    {
+      "id": "GLOSTAR/GLOSTAR-VE-Res-iGP-I",
+      "family": "GLOSTAR",
+      "records": 113,
+      "sources": 1
+    },
+    {
+      "id": "GLOSTAR/GLOSTAR-VE-Un-iGP-I",
+      "family": "GLOSTAR",
+      "records": 123,
+      "sources": 1
+    },
+    {
+      "id": "GLOSTAR/GLOSTAR_D-I_358-60",
+      "family": "GLOSTAR",
+      "records": 139,
+      "sources": 1
+    },
+    {
+      "id": "G_Mosaic",
+      "family": "G_Mosaic",
+      "records": 413,
+      "sources": 58
+    },
+    {
+      "id": "LMC/Bad_LMC_SF_I_Mosaic",
+      "family": "LMC",
+      "records": 36,
+      "sources": 1
+    },
+    {
+      "id": "LMC/LMC_NF_I_Mosaic",
+      "family": "LMC",
+      "records": 35,
+      "sources": 1
+    },
+    {
+      "id": "LMC/LMC_NP_I_Mosaic",
+      "family": "LMC",
+      "records": 33,
+      "sources": 1
+    },
+    {
+      "id": "LMC/LMC_N_I_Mosaic",
+      "family": "LMC",
+      "records": 39,
+      "sources": 1
+    },
+    {
+      "id": "LMC/LMC_SP_I_Mosaic",
+      "family": "LMC",
+      "records": 31,
+      "sources": 1
+    },
+    {
+      "id": "LMC/LMC_S_I_Mosaic",
+      "family": "LMC",
+      "records": 59,
+      "sources": 1
+    },
+    {
+      "id": "MOS",
+      "family": "MOS",
+      "records": 17,
+      "sources": 13
+    },
+    {
+      "id": "MeerKAT",
+      "family": "MeerKAT",
+      "records": 54,
+      "sources": 1
+    },
+    {
+      "id": "SMC",
+      "family": "SMC",
+      "records": 50,
+      "sources": 1
+    }
+  ],
+  "max_wcs_error_px": 2.2097399289231056e-10,
+  "transport": "gzip binary / little-endian uint16",
+  "tile_count": 1520,
+  "lossless_result_images_verified": 1186,
+  "result_fields_match_original": true,
+  "lossless_diagnostic_images_verified": 2372,
+  "repaired_interrupted_images": [
+    "data\\v6\\images\\s144_r280753.webp",
+    "data\\v6\\images\\s144_r525697.webp",
+    "data\\v6\\images\\s144_r329489.webp"
+  ]
 }

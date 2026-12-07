@@ -1,29 +1,75 @@
-真实天空目标结构星图
+# DonutAtlas
 
-打开方式
-双击 index.html，用较新的 Edge 或 Chrome 打开。整个文件夹可以移动或复制，但 index.html、sky、assets 必须保持相对位置。页面无需联网，不会读取 F/G 盘；背景和切片已从 FITS 生成到本目录。
-如果已打开旧版页面，请刷新。
+An interactive Galactic-coordinate FITS atlas of Volcano v6 detection results.
 
-操作
-1. 初始全览是长条状银河带；左右银经与上下银纬使用相同角尺度。
-2. 选择左侧来源区域可自动放大该区域；也可按 rank、candidate、区域名称、银经或银纬搜索。
-3. 拖动平移，滚轮围绕指针缩放，点击目标自动放大并打开详情。
-4. 详情默认显示真实 FITS 切片，青色圆的角半径来自 fitted_radius_arcsec。可切换算法结果图和方向诊断图。
-5. 左侧控制真实 FITS 数据的 ZScale 区间 + Asinh、线性或 Log 拉伸。每幅原图和每个目标切片使用自己的自动 ZScale 区间。
-6. 强度上限倍率、背景亮度可手动调节；“自动 ZScale”恢复默认。
-7. 详情内的亮度、对比度、图片放大控制适用于诊断 PNG。
-8. “全部结构图集”是图片索引；图集和星图缩略图不表示真实天空中的目标尺寸。
+## Current release
 
-原始数据与科学处理
-G_Mosaic：G:\FitsArchive\G_Mosaic 下的58幅原图。
-独立 result：经479条结果的拟合像素中心核对，对应 G:\FitsArchive\MeerKAT\MeerKAT_Galactic_Centre_1284MHz-StokesI.fits。
-读取与算法一致的第一个非空间平面；按原图 WCS 逆向重投影到银道 CAR 网格，双线性采样。MeerKAT 的参考系按 FITS 中的 FK5/J2000 处理。
-大范围背景有30角秒/像素、7.5角秒/像素两级；放大到目标时叠加对应原生尺度（约1.1或1.5角秒/像素）的 FITS 切片。
-源图数据采用可逆 Asinh 压缩后的16位量化保存，用于浏览；显示时恢复强度后再应用选定拉伸。这些瓦片用于可视化，定量测量请使用原始 FITS。
-缺失覆盖显示透明。重叠图采用后绘制的有效像素；G_Mosaic 按文件名顺序绘制，MeerKAT 在其上。不同巡天不进行强度求和或平均，亦未做跨图背景校正。每图独立拉伸可能出现边界。
-圆圈表示拟合角半径，并非完整椭圆/弧形拟合轮廓。低倍视图另有最小点击标记，方便定位。未合并重叠区域的重复探测。
+The 2026-12-07 dataset contains 1,186 accepted `result` records from 167 FITS products in eight families:
 
-核验
-WCS位置核验.json 记录每条结果的 FITS WCS 反算像素位置与算法 fitted_center_x/y 的差异。
-sky_manifest.json 记录投影、原图路径、瓦片范围、拉伸区间与坐标往返核验。
-程序的交互逻辑、真实瓦片解码、三种拉伸、搜索及视图切换已在脚本运行环境检查；未完成浏览器视觉交互检查。
+| Family | Accepted records |
+| --- | ---: |
+| CGPS | 22 |
+| CONT | 22 |
+| G_Mosaic | 413 |
+| GLOSTAR | 375 |
+| LMC | 233 |
+| MeerKAT | 54 |
+| MOS | 17 |
+| SMC | 50 |
+
+There are 15 independently selectable layers. CGPS, G_Mosaic, and MOS each combine adjacent fields from the same product batch. The three GLOSTAR products and six LMC products are separately selectable to avoid mixing overlapping products. A layer switch updates the FITS background, detection markers, source-region filter, gallery, and overview together. No cross-product deduplication is applied. `unconfirmed_result` and rejected candidates are excluded.
+
+## Use
+
+Visit the GitHub Pages site, or serve the repository over HTTP:
+
+```sh
+python -m http.server 8765
+```
+
+Open http://localhost:8765. Direct `file://` opening is not supported for compressed binary tiles.
+
+- Drag to pan; scroll or use the zoom buttons to zoom.
+- Longitude wraps continuously through 0/360 degrees.
+- Select a product layer; use the source-region, search, and minimum-SNR filters.
+- Click a detection to inspect its full Volcano result, FITS cutout, or direction diagnostic.
+- Ordinary outlines are cyan, hovered outlines brighten, and selected outlines are red-orange.
+- Outlines use fitted angular radii on the sphere projected into Galactic CAR coordinates; they can appear elliptical at high latitude. Small targets have a minimum click target without changing their reported radius.
+
+## Data and visualization
+
+Raw FITS input: `G:\FitsArchive`. Volcano result input: `F:\Volcano_v6\outputs\FitsArchive`.
+
+Only the spatial plane selected by each manifest is read. Leading singleton axes absent from archived FITS headers are removed only when their selected index is zero. Celestial coordinates use the FITS WCS frame, including FK5 where specified. Every accepted record is checked by transforming its Galactic coordinates back to the fitted source pixel centre.
+
+Backgrounds and target cutouts are inverse-reprojected into Galactic CAR with bilinear interpolation. Invalid pixels remain transparent. Within a batch, valid pixels from later filename-ordered fields replace earlier coverage; intensities are never summed across fields or products.
+
+Browsing tiles store asinh-encoded, 16-bit quantized intensities in gzip-compressed little-endian uint16 binary payloads. JavaScript decompresses these and applies ZScale plus Asinh/Linear/Log display controls. Source backgrounds use source-wide statistics; target detail cutouts use per-target statistics. Actual angular pixel resolution depends on the product extent and is reported in the viewer. Tiles are for visualization; use original FITS for quantitative measurements.
+
+Diagnostic PNGs are converted to lossless RGB WebP without resizing. All result-image RGB pixels and catalog coordinates/radii/SNR are checked against their original files before publication.
+
+## Repository layout
+
+- `index.html`, `atlas.css`: interactive viewer.
+- `data/v6/catalog.js`: viewer data, source and layer definitions.
+- `data/v6/catalog.json`, `data/v6/sources.json`, `data/v6/layers.json`: machine-readable metadata.
+- `data/v6/sky/`: compressed browsing tiles and their metadata.
+- `data/v6/images/`: lossless diagnostic figures.
+- `catalog.json`, `sky_manifest.json`: top-level exports.
+- `数据核验.json`, `WCS位置核验.json`: release checks and per-source WCS validation.
+
+## Rebuilding
+
+Install `tools/requirements.txt` in a dedicated environment on a drive with sufficient space. The builder accepts explicit input and workspace paths:
+
+```sh
+python tools/build_v6.py --workspace E:/CodexWork/DonutAtlas-task --results F:/Volcano_v6/outputs/FitsArchive --fits G:/FitsArchive
+```
+
+Then verify and finalize the release:
+
+```sh
+python tools/finalize_v6.py --workspace E:/CodexWork/DonutAtlas-task --results F:/Volcano_v6/outputs/FitsArchive
+```
+
+The builder uses per-product checkpoints under the workspace `work/` directory. Use a fresh workspace or clear those checkpoints when changing inputs. The release finalizer converts transport payloads to binary, checks decoded lengths, validates catalog fields and lossless image pixels, and writes validation exports. Original inputs are never modified. The original FITS files are not uploaded to GitHub.

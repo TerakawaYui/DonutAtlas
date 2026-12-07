@@ -1,21 +1,13 @@
 # GitHub Pages 部署
 
-此目录是静态网站，可直接部署；无需上传原始 FITS，也无需运行 Python。
+当前版本包含 8 类产品、167 份 FITS、1,186 条正式 result，按 15 个独立图层显示。GLOSTAR 的 3 份产品及 LMC 的 6 份产品分别可选；CGPS、G_Mosaic、MOS 各自使用同批次相邻天区拼接。
 
-1. 创建用于此星图的 GitHub 仓库。
-2. 用 Git 或 GitHub Desktop 上传本目录内容，让 index.html、.nojekyll、sky/、assets/ 位于仓库根目录。无需上传 work/ 或虚拟环境。
-3. 在仓库 Settings → Pages → Build and deployment 中选择 Deploy from a branch。
-4. 选择 main 分支与 /(root)，保存。
-5. 等待 GitHub Pages 部署成功，访问其返回的网址。通常为 https://你的用户名.github.io/仓库名/。
+这是静态网站，无需在服务器安装 Python。仓库根目录保留 `index.html`、`atlas.css`、`.nojekyll` 与 `data/v6/`。原始 FITS、运行临时文件和虚拟环境不上传。
 
-当前发布内容约479 MiB，最大单文件约5.2 MiB。建议使用 Git 或 GitHub Desktop 整体提交，避免网页逐个上传。
+当前使用原仓库的 main 分支及根目录发布。提交并推送后，等待 `pages build and deployment` 工作流成功。
 
-公开分发前，请确认这些结果和 FITS 派生图像可以公开。公开网站的访客可以下载其瓦片、图片和目录数据。
+本地预览请在仓库目录运行 `python -m http.server 8765`，再访问 `http://localhost:8765`。压缩二进制瓦片通过 HTTP 加载，不支持双击 HTML 的 file:// 方式。
 
-网页已使用相对资源路径，支持仓库名子路径部署。数据按需加载：低倍加载概览，放大加载精细背景，打开目标加载其切片。所有内容均来自本目录，不依赖本机 F: 或 G: 盘。
+网页使用相对资源路径，支持仓库子路径部署。低倍加载概览，放大后按需加载更精细背景，目标切片和结果图也按需加载；公开网站不依赖本机 F:、G:、E: 盘。
 
-官方说明：
-- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-- https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
-
-本次仅准备好部署文件，尚未创建仓库或公开发布网站。
+重建与数据校验步骤参见 README.md 和 tools/。数据核验.json、WCS位置核验.json 记录本次发布的核验结果。
